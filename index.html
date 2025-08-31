@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viewer Preferences for OTT Platforms Like Netflix</title>
+<style>
+/* Basic Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+
+body {
+    background-image: url('https://img.freepik.com/free-photo/pile-3d-play-button-logos_1379-880.jpg?semt=ais_hybrid&w=740&q=80'); /* Cinema/OTT background */
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    color: #fff;
+}
+
+/* Header */
+header {
+    width: 100%;
+    padding: 20px;
+    background: rgba(0,0,0,0.7);
+    text-align: center;
+    font-size: 2em;
+    font-weight: bold;
+    text-shadow: 2px 2px 5px #000;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Footer */
+footer {
+    width: 100%;
+    padding: 15px;
+    background: rgba(0,0,0,0.7);
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 1px;
+    position: fixed;
+    bottom: 0;
+}
+
+/* Container */
+.container {
+    display: flex;
+    flex-direction: row;
+    height: calc(100vh - 140px);
+    margin-top: 80px;
+    padding-bottom: 50px;
+}
+
+/* Right Navigation */
+nav {
+    width: 250px;
+    background: rgba(0,0,0,0.7);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border-radius: 10px 0 0 10px;
+    margin-left: auto;
+    transition: transform 0.3s ease;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 15px;
+    margin: 5px 0;
+    width: 100%;
+    border-radius: 5px;
+    transition: 0.3s;
+    text-align: left;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(5px);
+}
+
+nav a:hover {
+    background: rgba(255,255,255,0.3);
+    color: #ff0;
+    font-weight: bold;
+}
+
+/* Content Area */
+.content {
+    flex: 1;
+    padding: 20px;
+    background: rgba(0,0,0,0.5);
+    overflow-y: auto;
+    border-radius: 10px;
+    margin-right: 20px;
+}
+
+.content h2 {
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 3px #000;
+}
+
+iframe {
+    width: 100%;
+    height: 400px;
+    border: 2px solid #fff;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+/* Team Members */
+.team {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.team-member {
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 10px;
+    flex: 1 1 200px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.team-member:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* Burger Menu */
+.burger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+.burger div {
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+    margin: 4px;
+    transition: 0.4s;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        margin-top: 120px;
+    }
+
+    nav {
+        position: fixed;
+        top: 80px;
+        right: -250px;
+        width: 250px;
+        height: calc(100% - 80px);
+        z-index: 1001;
+        border-radius: 0;
+        margin-left: 0;
+    }
+
+    nav.show {
+        transform: translateX(-250px);
+    }
+
+    .burger {
+        display: flex;
+        position: fixed;
+        top: 25px;
+        right: 20px;
+        z-index: 1002;
+    }
+
+    .content {
+        margin-right: 0;
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    Viewer Preferences for OTT Platforms Like Netflix
+<div class="burger" onclick="toggleNav()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+</header>
+
+<div class="container">
+    <!-- Main Content -->
+    <div class="content" id="mainContent">
+        <h3>This project explores the growing popularity of OTT platforms like Netflix, Amazon Prime, and Disney+ Hotstar. It analyzes viewer preferences, binge-watching behavior, content selection patterns, and the impact of OTT platforms on traditional television.</h3>
+    </div>
+
+    <!-- Right Navigation -->
+    <nav id="navPanel">
+        <a href="#" onclick="loadContent('abstract')">Abstract</a>
+        <a href="#" onclick="loadContent('introduction')">Introduction</a>
+        <a href="#" onclick="loadContent('existing')">Existing System</a>
+        <a href="#" onclick="loadContent('proposed')">Proposed Study</a>
+        <a href="#" onclick="loadContent('technology')">Technology</a>
+        <a href="#" onclick="loadContent('analysis')">Analysis</a>
+        <a href="#" onclick="loadContent('team')">Team Members</a>
+    </nav>
+</div>
+
+<footer>Project Designed by BSc Students Under Guidance of Faculty -- 2025-2026</footer>
+
+<script>
+function loadContent(section){
+    const content = document.getElementById('mainContent');
+    switch(section){
+        case 'abstract':
+            content.innerHTML = `<h2>Abstract</h2>
+            <p><h3>This project investigates how OTT platforms like Netflix, Amazon Prime, and Disney+ Hotstar have reshaped entertainment consumption. It focuses on viewer preferences, binge-watching patterns, subscription growth, and how digital platforms compete with traditional TV.</h3></p>`;
+            break;
+        case 'introduction':
+            content.innerHTML = `<h2>Introduction</h2>
+            <p><h3>OTT platforms have revolutionized the way audiences consume media. With flexible subscriptions, on-demand access, and diverse content, they have rapidly gained popularity worldwide. This project highlights trends in audience engagement and content preference.</h3></p>`;
+            break;
+        case 'existing':
+            content.innerHTML = `<h2>Existing System</h2>
+            <p><h3><ul>
+<li>Traditional television and cinema dominate entertainment.</li>
+<li>Limited personalized content recommendations.</li>
+<li>Fixed broadcast schedules restrict viewer flexibility.</li>
+<li>OTT platforms existed but were less dominant before 2018.</li>
+<li>Lack of user-driven data analysis in conventional TV.</li>
+</ul></h3></p>`;
+            break;
+        case 'proposed':
+            content.innerHTML = `<h2>Proposed Study</h2>
+            <p><h3><ul>
+<li>Analyze the rise of OTT subscriptions during the last decade.</li>
+<li>Study binge-watching behavior and user engagement.</li>
+<li>Examine preferences for genres, languages, and regional content.</li>
+<li>Identify challenges like subscription fatigue and piracy.</li>
+<li>Provide recommendations for improving user experience.</li>
+</ul></h3></p>`;
+            break;
+        case 'technology':
+            content.innerHTML = `<h2>Technology Used</h2>
+            <h3><ul>
+<li>Python – Data Collection & Analysis</li>
+<li>Pandas & NumPy – viewer dataset processing</li>
+<li>Matplotlib / Seaborn – trend visualization</li>
+<li>Machine Learning – recommendation analysis</li>
+<li>Survey Data & OTT APIs – primary data sources</li>
+<li>Jupyter Notebook – research environment</li>
+</ul></h3>`;
+            break;
+        case 'analysis':
+            content.innerHTML = `<h2>Analysis</h2>
+            <iframe src="analysis.html"></iframe>`;
+            break;
+        case 'team':
+            content.innerHTML = `<h2>Team Members</h2>
+            <div class="team">
+                <table border="1" cellspacing="0" cellpadding="5">
+                  <tr>
+    <th>Hallticket Number</th>
+    <th>Student Names</th>
+  </tr>
+  <tr>
+    <td>Y233258028</td>
+    <td>PARASA SAI DEEPIKA (Team Leader)</td>
+  </tr>
+  <tr>
+    <td>Y233258027</td>
+    <td>PANIPALLI NAGA BHARGAVI</td>
+  </tr>
+  <tr>
+    <td>Y233258004</td>
+    <td>CHILUKOTI DIVYA</td>
+  </tr>
+  <tr>
+    <td>Y233258009</td>
+    <td>DOODA SOMINI GANGA</td>
+  </tr>
+  <tr>
+    <td>Y233258015</td>
+    <td>KARISHMA BEGUM</td>
+  </tr>
+  <tr>
+    <td>Y233258013</td>
+    <td>INTI MRUDULA</td>
+  </tr>                </table>
+            </div>`;
+            break;
+        default:
+            content.innerHTML = `<h2></h2>
+            <p>Select a section from the navigation panel.</p>`;
+    }
+
+    if(window.innerWidth <= 768){
+        document.getElementById('navPanel').classList.remove('show');
+    }
+}
+
+function toggleNav(){
+    const nav = document.getElementById('navPanel');
+    nav.classList.toggle('show');
+}
+</script>
+
+</body>
+</html>
